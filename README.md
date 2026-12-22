@@ -14,11 +14,11 @@ Halo, saya Samsul. Saya membuat aplikasi web, dari pencatat keuangan harian samp
 | [**mini_task_tracker**](https://github.com/hudasamsul/mini_task_tracker) | Pengelola tugas harian dengan filter status. | Laravel, Tailwind CSS | |
 | [**simple-vote**](https://github.com/hudasamsul/simple-vote) | Aplikasi pemungutan suara sederhana. | Laravel | |
 | [**template_hotel**](https://github.com/hudasamsul/template_hotel) | Template situs untuk hotel dan resor. | HTML, CSS, JavaScript | [Buka](https://hudasamsul.github.io/template_hotel/) |
-| [**porto-vue**](https://github.com/hudasamsul/porto-vue) | Situs portofolio pribadi. | Vue | [Buka](https://hudasamsul.github.io/porto-vue/) |
+| **portfolio** | Situs portofolio pribadi. | Next.js, TypeScript | [Buka](https://portfolio-two-cyan-ba2519pc8y.vercel.app) |
 
 ### Yang saya pakai
 
 **Backend:** PHP, Laravel<br>
 **Frontend:** TypeScript, JavaScript, React, Next.js, Vue, Tailwind CSS
 
-[Lihat portofolio](https://hudasamsul.github.io/porto-vue/) atau [semua repositori](https://github.com/hudasamsul?tab=repositories).
+[Lihat portofolio](https://portfolio-two-cyan-ba2519pc8y.vercel.app) atau [semua repositori](https://github.com/hudasamsul?tab=repositories).
