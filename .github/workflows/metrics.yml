@@ -17,11 +17,12 @@ jobs:
       - run: node scripts/generate.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - name: Commit changed images
+      # The images live on their own branch so main holds only hand-written commits.
+      - name: Publish images to the metrics branch
         run: |
+          git switch --orphan metrics
           git add assets
-          git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update profile metrics"
-          git push
+          git push --force origin metrics
