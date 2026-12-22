@@ -167,8 +167,8 @@ function header(t) {
   };
 
   const css = [
-    ".cover{transform-box:fill-box;transform-origin:100% 50%;transform:scaleX(0)}",
-    "@keyframes type{from{transform:scaleX(1)}to{transform:scaleX(0)}}",
+    ".cover{transform-box:fill-box;transform-origin:100% 50%;transform:scaleX(0);visibility:hidden}",
+    "@keyframes type{from{transform:scaleX(1);visibility:visible}to{transform:scaleX(0);visibility:hidden}}",
     "@keyframes blink{50%{opacity:0}}",
     ".caret{animation:blink 1.1s steps(1) infinite}",
   ];
