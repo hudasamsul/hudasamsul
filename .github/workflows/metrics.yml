@@ -22,7 +22,7 @@ jobs:
         run: |
           git switch --orphan metrics
           git add assets
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "hudasamsul"
+          git config user.email "154533034+hudasamsul@users.noreply.github.com"
           git commit -m "Update profile metrics"
           git push --force origin metrics
