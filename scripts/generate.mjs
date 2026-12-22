@@ -183,7 +183,8 @@ function header(t) {
     const chars = parts.reduce((n, [text]) => n + text.length, 0);
     const time = chars * 0.022;
     body += `<text x="46" y="${y}" text-anchor="end" fill="${t.muted}">${i + 1}</text>${segments(parts, y)}`;
-    body += `<rect class="cover" x="${X - 2}" y="${y - 20}" width="${(chars * CW + 6).toFixed(1)}" height="27" fill="${t.bg}" style="animation:type ${time.toFixed(2)}s steps(${chars}) ${delay.toFixed(2)}s both"/>`;
+    // The cover runs two characters past the text: browsers can skip repainting the final step.
+    body += `<rect class="cover" x="${X - 2}" y="${y - 20}" width="${((chars + 2) * CW + 6).toFixed(1)}" height="27" fill="${t.bg}" style="animation:type ${time.toFixed(2)}s steps(${chars + 2}) ${delay.toFixed(2)}s both"/>`;
     delay += time + 0.08;
   });
 
