@@ -32,6 +32,8 @@ const LOGO_COLORS = {
   "Three.js": ["#12241d", "#f1f7f4"],
   "Framer Motion": ["#0055ff", "#5c97ff"],
   GSAP: ["#0b8a35", "#0ae448"],
+  CSS: ["#663399", "#a57fd6"],
+  HTML: ["#d9431c", "#f0653a"],
   "Alpine.js": ["#4b8a96", "#8bc0d0"],
   Lenis: ["#0b0b0b", "#0b0b0b"],
 };
@@ -40,7 +42,19 @@ const LOGO_BACKING = { JavaScript: "#12241d", TypeScript: "#ffffff", Lenis: "#ff
 // Wide, flat logos are enlarged to match the visual weight of the others.
 const LOGO_SCALE = { PHP: 1.35, GSAP: 1.6, "Tailwind CSS": 1.2, "Alpine.js": 1.2 };
 
-function logo(t, name, x, y, size) {
+const STACK = {
+  backend: ["PHP", "Laravel"],
+  frontend: ["TypeScript", "JavaScript", "React", "Next.js", "Vue", "Alpine.js", "Tailwind CSS"],
+  animation: ["Three.js", "Framer Motion", "GSAP", "Lenis"],
+};
+// GitHub reports Blade separately; it is Laravel's template language.
+const LANGUAGE_LOGO = { Blade: "Laravel" };
+
+// Draws a logo centered on (cx, cy).
+function logo(t, name, cx, cy, base) {
+  const size = base * (LOGO_SCALE[name] ?? 1);
+  const x = (cx - size / 2).toFixed(1);
+  const y = (cy - size / 2).toFixed(1);
   const color = LOGO_COLORS[name][t === THEMES.dark ? 1 : 0];
   const back = LOGO_BACKING[name] ? `<path d="M.5 .5H23.5V23.5H.5Z" fill="${LOGO_BACKING[name]}"/>` : "";
   return `<g transform="translate(${x} ${y}) scale(${(size / 24).toFixed(4)})"><title>${esc(name)}</title>${back}<path fill="${color}" d="${ICONS[name]}"/></g>`;
@@ -121,18 +135,20 @@ function header(t) {
   const CW = 10.8;
   const X = 76;
   const Y = 176;
-  const LH = 44;
-  const SIZE = 30;
-  const GAP = 18;
+  const LH = 30;
   const k = t.muted;
   const s = t.accent;
-  // Each line is a list of [text, color, weight] segments, optionally with logos before the closing text.
+  // Each line is a list of [text, color, weight] segments.
+  const list = (names) => names.flatMap((name, i) => [[`"${name}"`, s], [i < names.length - 1 ? ", " : "", k]]);
   const lines = [
-    { parts: [["const ", k], ["stack", t.text, 600], [" = {", k]] },
-    { parts: [["  backend:", k], ["   [", k]], logos: ["PHP", "Laravel"] },
-    { parts: [["  frontend:", k], ["  [", k]], logos: ["TypeScript", "JavaScript", "React", "Next.js", "Vue", "Alpine.js", "Tailwind CSS"] },
-    { parts: [["  animation:", k], [" [", k]], logos: ["Three.js", "Framer Motion", "GSAP", "Lenis"] },
-    { parts: [["};", k]] },
+    [["const ", k], ["stack", t.text, 600], [" = {", k]],
+    [["  backend: [", k], ...list(STACK.backend), ["],", k]],
+    [["  frontend: [", k]],
+    [["    ", k], ...list(STACK.frontend.slice(0, 4)), [",", k]],
+    [["    ", k], ...list(STACK.frontend.slice(4)), [",", k]],
+    [["  ],", k]],
+    [["  animation: [", k], ...list(STACK.animation), ["],", k]],
+    [["};", k]],
   ];
   const projects = ["photobooth di browser", "catatan keuangan harian", "aplikasi pemungutan suara", "pengelola tugas"];
 
@@ -155,9 +171,6 @@ function header(t) {
     "@keyframes type{from{transform:scaleX(1)}to{transform:scaleX(0)}}",
     "@keyframes blink{50%{opacity:0}}",
     ".caret{animation:blink 1.1s steps(1) infinite}",
-    ".pop,.hop{transform-box:fill-box;transform-origin:50% 50%}",
-    "@keyframes pop{from{opacity:0;transform:scale(.3)}70%{transform:scale(1.12)}}",
-    "@keyframes hop{0%,8%,100%{transform:none}4%{transform:translateY(-6px)}}",
   ];
   let body = `<text x="32" y="76" font-family="${SANS}" font-size="46" font-weight="700" letter-spacing="-1" fill="${t.text}">Samsul Huda</text>
 <text x="34" y="110" font-family="${SANS}" font-size="20" fill="${t.muted}">Web developer</text>
@@ -165,29 +178,17 @@ function header(t) {
 <g font-family="${MONO}" font-size="18">`;
 
   let delay = 0.3;
-  let order = 0;
-  lines.forEach(({ parts, logos = [] }, i) => {
+  lines.forEach((parts, i) => {
     const y = Y + i * LH;
     const chars = parts.reduce((n, [text]) => n + text.length, 0);
-    const time = chars * 0.028;
+    const time = chars * 0.022;
     body += `<text x="46" y="${y}" text-anchor="end" fill="${t.muted}">${i + 1}</text>${segments(parts, y)}`;
-    body += `<rect class="cover" x="${X - 2}" y="${y - 20}" width="${(chars * CW + 4).toFixed(1)}" height="27" fill="${t.bg}" style="animation:type ${time.toFixed(2)}s steps(${chars}) ${delay.toFixed(2)}s both"/>`;
+    body += `<rect class="cover" x="${X - 2}" y="${y - 20}" width="${(chars * CW + 6).toFixed(1)}" height="27" fill="${t.bg}" style="animation:type ${time.toFixed(2)}s steps(${chars}) ${delay.toFixed(2)}s both"/>`;
     delay += time + 0.08;
-    if (!logos.length) return;
-    let x = X + chars * CW + 10;
-    for (const name of logos) {
-      const size = SIZE * (LOGO_SCALE[name] ?? 1);
-      body += `<g class="hop" style="animation:hop 7s ease-in-out ${(5 + order * 0.14).toFixed(2)}s infinite"><g class="pop" style="animation:pop .45s ${delay.toFixed(2)}s both">${logo(t, name, x.toFixed(1), (y - 6 - size / 2).toFixed(1), size)}</g></g>`;
-      x += size + GAP;
-      delay += 0.1;
-      order += 1;
-    }
-    body += `<text x="${(x - GAP + 10).toFixed(1)}" y="${y}" fill="${k}" style="animation:pop .2s ${delay.toFixed(2)}s both">],</text>`;
-    delay += 0.12;
   });
 
   // The last line cycles through project names: type, hold, clear, next.
-  const y = Y + lines.length * LH + 4;
+  const y = Y + lines.length * LH + 14;
   const slot = 4;
   const cycle = slot * projects.length;
   const pct = (sec) => ((sec / cycle) * 100).toFixed(2);
@@ -209,8 +210,8 @@ function header(t) {
   // Later names wait hidden until their first turn.
   css.push(...projects.slice(1).map((_, i) => `.p${i + 1}{animation-fill-mode:none}`));
   body += "</g>";
-  const names = lines.flatMap((l) => l.logos ?? []).join(", ");
-  return frame(t, 430, `Samsul Huda, web developer. ${names}.`, css.join("\n"), body);
+  const names = Object.values(STACK).flat().join(", ");
+  return frame(t, 460, `Samsul Huda, web developer. ${names}.`, css.join("\n"), body);
 }
 
 function commitsChart(t, { months, repos, updated }) {
@@ -257,21 +258,34 @@ function languagesChart(t, { share }) {
   const css = [
     ".bar{transform-box:fill-box;transform-origin:0 50%;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}",
     "@keyframes grow{from{transform:scaleX(0)}}",
+    ".pop,.hop{transform-box:fill-box;transform-origin:50% 50%}",
+    "@keyframes pop{from{opacity:0;transform:scale(.3)}70%{transform:scale(1.12)}}",
+    "@keyframes hop{0%,8%,100%{transform:none}4%{transform:translateY(-6px)}}",
   ].join("\n");
   const fmt = (p) => `${p.toFixed(1).replace(".", ",")}%`;
   const max = Math.max(...share.map((l) => l.percent), 1);
   let body = `<g font-family="${SANS}"><text x="32" y="46" font-size="22" font-weight="600" fill="${t.text}">Bahasa yang paling banyak dipakai</text>
 <text x="32" y="74" font-size="16" fill="${t.muted}">Berdasarkan ukuran kode di repositori publik</text>`;
   share.forEach((l, i) => {
-    const y = 112 + i * 34;
-    const w = Math.max((l.percent / max) * 520, 4);
-    body += `<text x="32" y="${y + 5}" font-size="17" fill="${t.text}">${esc(l.name)}</text>
-<path class="bar" style="animation-delay:${(0.2 + i * 0.1).toFixed(1)}s" fill="${t.accent}" d="M150 ${y - 8}h${(w - 4).toFixed(1)}q4 0 4 4v8q0 4 -4 4h${(4 - w).toFixed(1)}Z"/>
-<text x="${(150 + w + 12).toFixed(1)}" y="${y + 5}" font-size="16" fill="${t.muted}">${fmt(l.percent)}</text>`;
+    const y = 118 + i * 40;
+    const w = Math.max((l.percent / max) * 590, 4);
+    const key = LANGUAGE_LOGO[l.name] ?? l.name;
+    const label = ICONS[key] ? logo(t, key, 50, y, 26) : `<text x="32" y="${y + 5}" font-size="13" fill="${t.text}">${esc(l.name)}</text>`;
+    body += `${label}
+<path class="bar" style="animation-delay:${(0.2 + i * 0.1).toFixed(1)}s" fill="${t.accent}" d="M92 ${y - 8}h${(w - 4).toFixed(1)}q4 0 4 4v8q0 4 -4 4h${(4 - w).toFixed(1)}Z"/>
+<text x="${(92 + w + 12).toFixed(1)}" y="${y + 5}" font-size="16" fill="${t.muted}">${fmt(l.percent)}</text>`;
+  });
+  const shown = new Set(share.map((l) => l.name));
+  const tools = Object.values(STACK).flat().filter((name) => !shown.has(name));
+  const rule = 118 + share.length * 40;
+  const step = 736 / tools.length;
+  body += `<path d="M32 ${rule}H768" stroke="${t.line}"/><text x="32" y="${rule + 36}" font-size="18" font-weight="600" fill="${t.text}">Tech stack</text>`;
+  tools.forEach((name, i) => {
+    body += `<g class="hop" style="animation:hop 7s ease-in-out ${(3 + i * 0.14).toFixed(2)}s infinite"><g class="pop" style="animation:pop .45s ${(0.9 + i * 0.09).toFixed(2)}s both">${logo(t, name, 32 + step * (i + 0.5), rule + 78, 36)}</g></g>`;
   });
   body += "</g>";
-  const alt = `Bahasa: ${share.map((l) => `${l.name} ${fmt(l.percent)}`).join(", ")}.`;
-  return frame(t, 112 + share.length * 34 + 4, alt, css, body);
+  const alt = `Bahasa: ${share.map((l) => `${l.name} ${fmt(l.percent)}`).join(", ")}. Tech stack: ${tools.join(", ")}.`;
+  return frame(t, rule + 118, alt, css, body);
 }
 
 const data = await collect();
