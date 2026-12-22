@@ -16,7 +16,7 @@ const THEMES = {
   dark: { bg: "#13211c", line: "#2c4138", text: "#f1f7f4", muted: "#a9beb4", accent: "#5cc79a" },
 };
 
-// Logo shapes come from Simple Icons (CC0).
+// Logo shapes come from Simple Icons (CC0). Lenis is traced from the icon in its repository (MIT).
 const ICONS = JSON.parse(await readFile(new URL("./icons.json", import.meta.url), "utf8"));
 
 // Brand colors as [light, dark], adjusted where the original would fade into the background.
@@ -32,22 +32,18 @@ const LOGO_COLORS = {
   "Three.js": ["#12241d", "#f1f7f4"],
   "Framer Motion": ["#0055ff", "#5c97ff"],
   GSAP: ["#0b8a35", "#0ae448"],
-  CSS: ["#663399", "#a57fd6"],
-  HTML: ["#d9431c", "#f0653a"],
+  "Alpine.js": ["#4b8a96", "#8bc0d0"],
+  Lenis: ["#0b0b0b", "#0b0b0b"],
 };
-// These logos are squares with cut-out letters, so the letters need a fill behind them.
-const LOGO_BACKING = { JavaScript: "#12241d", TypeScript: "#ffffff" };
+// These logos are squares, so the letter or its cut-out needs a fill behind it.
+const LOGO_BACKING = { JavaScript: "#12241d", TypeScript: "#ffffff", Lenis: "#ff98a2" };
 // Wide, flat logos are enlarged to match the visual weight of the others.
-const LOGO_SCALE = { PHP: 1.35, GSAP: 1.6, "Tailwind CSS": 1.2 };
-// GitHub reports Blade separately; it is Laravel's template language.
-const LOGO_ALIAS = { Blade: "Laravel" };
+const LOGO_SCALE = { PHP: 1.35, GSAP: 1.6, "Tailwind CSS": 1.2, "Alpine.js": 1.2 };
 
 function logo(t, name, x, y, size) {
-  const key = LOGO_ALIAS[name] ?? name;
-  if (!ICONS[key]) return null;
-  const color = LOGO_COLORS[key][t === THEMES.dark ? 1 : 0];
-  const back = LOGO_BACKING[key] ? `<path d="M1 1H23V23H1Z" fill="${LOGO_BACKING[key]}"/>` : "";
-  return `<g transform="translate(${x} ${y}) scale(${(size / 24).toFixed(4)})"><title>${esc(name)}</title>${back}<path fill="${color}" d="${ICONS[key]}"/></g>`;
+  const color = LOGO_COLORS[name][t === THEMES.dark ? 1 : 0];
+  const back = LOGO_BACKING[name] ? `<path d="M.5 .5H23.5V23.5H.5Z" fill="${LOGO_BACKING[name]}"/>` : "";
+  return `<g transform="translate(${x} ${y}) scale(${(size / 24).toFixed(4)})"><title>${esc(name)}</title>${back}<path fill="${color}" d="${ICONS[name]}"/></g>`;
 }
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -134,8 +130,8 @@ function header(t) {
   const lines = [
     { parts: [["const ", k], ["stack", t.text, 600], [" = {", k]] },
     { parts: [["  backend:", k], ["   [", k]], logos: ["PHP", "Laravel"] },
-    { parts: [["  frontend:", k], ["  [", k]], logos: ["TypeScript", "JavaScript", "React", "Next.js", "Vue", "Tailwind CSS"] },
-    { parts: [["  animation:", k], [" [", k]], logos: ["Three.js", "Framer Motion", "GSAP"] },
+    { parts: [["  frontend:", k], ["  [", k]], logos: ["TypeScript", "JavaScript", "React", "Next.js", "Vue", "Alpine.js", "Tailwind CSS"] },
+    { parts: [["  animation:", k], [" [", k]], logos: ["Three.js", "Framer Motion", "GSAP", "Lenis"] },
     { parts: [["};", k]] },
   ];
   const projects = ["photobooth di browser", "catatan keuangan harian", "aplikasi pemungutan suara", "pengelola tugas"];
@@ -267,17 +263,15 @@ function languagesChart(t, { share }) {
   let body = `<g font-family="${SANS}"><text x="32" y="46" font-size="22" font-weight="600" fill="${t.text}">Bahasa yang paling banyak dipakai</text>
 <text x="32" y="74" font-size="16" fill="${t.muted}">Berdasarkan ukuran kode di repositori publik</text>`;
   share.forEach((l, i) => {
-    const y = 116 + i * 42;
-    const w = Math.max((l.percent / max) * 590, 4);
-    const size = 26 * (LOGO_SCALE[l.name] ?? 1);
-    const label = logo(t, l.name, (49 - size / 2).toFixed(1), (y - size / 2).toFixed(1), size) ?? `<text x="32" y="${y + 5}" font-size="17" fill="${t.text}">${esc(l.name)}</text>`;
-    body += `${label}
-<path class="bar" style="animation-delay:${(0.2 + i * 0.1).toFixed(1)}s" fill="${t.accent}" d="M88 ${y - 8}h${(w - 4).toFixed(1)}q4 0 4 4v8q0 4 -4 4h${(4 - w).toFixed(1)}Z"/>
-<text x="${(88 + w + 12).toFixed(1)}" y="${y + 5}" font-size="16" fill="${t.muted}">${fmt(l.percent)}</text>`;
+    const y = 112 + i * 34;
+    const w = Math.max((l.percent / max) * 520, 4);
+    body += `<text x="32" y="${y + 5}" font-size="17" fill="${t.text}">${esc(l.name)}</text>
+<path class="bar" style="animation-delay:${(0.2 + i * 0.1).toFixed(1)}s" fill="${t.accent}" d="M150 ${y - 8}h${(w - 4).toFixed(1)}q4 0 4 4v8q0 4 -4 4h${(4 - w).toFixed(1)}Z"/>
+<text x="${(150 + w + 12).toFixed(1)}" y="${y + 5}" font-size="16" fill="${t.muted}">${fmt(l.percent)}</text>`;
   });
   body += "</g>";
   const alt = `Bahasa: ${share.map((l) => `${l.name} ${fmt(l.percent)}`).join(", ")}.`;
-  return frame(t, 116 + share.length * 42 - 4, alt, css, body);
+  return frame(t, 112 + share.length * 34 + 4, alt, css, body);
 }
 
 const data = await collect();
