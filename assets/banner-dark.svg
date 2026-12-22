@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="Samsul Huda, web developer">
+<rect width="1200" height="300" rx="16" fill="#13211c"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="64" y="150" font-size="76" font-weight="700" letter-spacing="-2" fill="#f1f7f4">Samsul Huda</text>
+<text x="68" y="206" font-size="28" fill="#b3c7be">Web developer. Laravel, Next.js, dan Vue.</text>
+</g>
+<g fill="none" stroke="#5cc79a" stroke-width="6" stroke-linejoin="round">
+<rect x="880" y="62" width="256" height="176" rx="12"/>
+<path d="M880 106H1136"/>
+<path d="M968 146l-28 28 28 28M1048 146l28 28-28 28M1022 138l-28 72" stroke-linecap="round"/>
+</g>
+<circle cx="904" cy="84" r="6" fill="#5cc79a"/><circle cx="926" cy="84" r="6" fill="#5cc79a"/>
+</svg>
