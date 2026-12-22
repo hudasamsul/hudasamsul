@@ -172,7 +172,7 @@ function header(t) {
     "@keyframes blink{50%{opacity:0}}",
     ".caret{animation:blink 1.1s steps(1) infinite}",
   ];
-  let body = `<text x="32" y="76" font-family="${SANS}" font-size="46" font-weight="700" letter-spacing="-1" fill="${t.text}">Samsul Huda</text>
+  let body = `<text x="32" y="76" font-family="${MONO}" font-size="46" font-weight="700" letter-spacing="-1" fill="${t.text}">Samsul Huda</text>
 <text x="34" y="110" font-family="${SANS}" font-size="20" fill="${t.muted}">Web developer</text>
 <path d="M32 136H768" stroke="${t.line}"/>
 <g font-family="${MONO}" font-size="18">`;
@@ -230,7 +230,7 @@ function commitsChart(t, { months, repos, updated }) {
     ".val{animation:fade .4s 1.3s both}",
     "@keyframes fade{from{opacity:0}}",
   ].join("\n");
-  let body = `<g font-family="${SANS}"><text x="32" y="46" font-size="22" font-weight="600" fill="${t.text}">Commit per bulan</text>
+  let body = `<g font-family="${SANS}"><text x="32" y="46" font-family="${MONO}" font-size="22" font-weight="600" fill="${t.text}">Commit per bulan</text>
 <text x="32" y="74" font-size="16" fill="${t.muted}">${total} commit di ${repos} repositori publik, 12 bulan terakhir</text>`;
   for (let v = 0; v <= top; v += step) {
     const y = base - (v / top) * plot;
@@ -264,7 +264,7 @@ function languagesChart(t, { share }) {
   ].join("\n");
   const fmt = (p) => `${p.toFixed(1).replace(".", ",")}%`;
   const max = Math.max(...share.map((l) => l.percent), 1);
-  let body = `<g font-family="${SANS}"><text x="32" y="46" font-size="22" font-weight="600" fill="${t.text}">Bahasa yang paling banyak dipakai</text>
+  let body = `<g font-family="${SANS}"><text x="32" y="46" font-family="${MONO}" font-size="22" font-weight="600" fill="${t.text}">Bahasa yang paling banyak dipakai</text>
 <text x="32" y="74" font-size="16" fill="${t.muted}">Berdasarkan ukuran kode di repositori publik</text>`;
   share.forEach((l, i) => {
     const y = 118 + i * 40;
@@ -279,7 +279,7 @@ function languagesChart(t, { share }) {
   const tools = Object.values(STACK).flat().filter((name) => !shown.has(name));
   const rule = 118 + share.length * 40;
   const step = 736 / tools.length;
-  body += `<path d="M32 ${rule}H768" stroke="${t.line}"/><text x="32" y="${rule + 36}" font-size="18" font-weight="600" fill="${t.text}">Tech stack</text>`;
+  body += `<path d="M32 ${rule}H768" stroke="${t.line}"/><text x="32" y="${rule + 36}" font-family="${MONO}" font-size="18" font-weight="600" fill="${t.text}">Tech stack</text>`;
   tools.forEach((name, i) => {
     body += `<g class="hop" style="animation:hop 7s ease-in-out ${(3 + i * 0.14).toFixed(2)}s infinite"><g class="pop" style="animation:pop .45s ${(0.9 + i * 0.09).toFixed(2)}s both">${logo(t, name, 32 + step * (i + 0.5), rule + 78, 36)}</g></g>`;
   });
