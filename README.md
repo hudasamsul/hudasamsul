@@ -1,24 +1,17 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="Samsul Huda, web developer. Laravel, Next.js, dan Vue." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <img src="assets/header-light.svg" alt="Samsul Huda, web developer. PHP, Laravel, TypeScript, React, Next.js, dan Vue." width="100%">
 </picture>
 
-Halo, saya Samsul. Saya membuat aplikasi web, dari pencatat keuangan harian sampai photobooth yang berjalan di browser.
+Saya membuat aplikasi web dari backend sampai tampilannya. Karya saya ada di [situs portofolio](https://portfolio-two-cyan-ba2519pc8y.vercel.app) dan [repositori publik](https://github.com/hudasamsul?tab=repositories).
 
-### Proyek
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/commits-dark.svg">
+  <img src="assets/commits-light.svg" alt="Grafik jumlah commit per bulan selama 12 bulan terakhir di repositori publik." width="100%">
+</picture>
 
-| Proyek | Tentang | Teknologi | Demo |
-| :--- | :--- | :--- | :--- |
-| [**snapframe**](https://github.com/hudasamsul/snapframe) | Photobooth di browser dengan 18 template. Foto diproses di perangkat. | Next.js, TypeScript | |
-| [**jatah**](https://github.com/hudasamsul/jatah) | Catatan keuangan harian: sisa jatah, anggaran gajian, dan foto struk. | JavaScript | [Buka](https://hudasamsul.github.io/jatah/) |
-| [**mini_task_tracker**](https://github.com/hudasamsul/mini_task_tracker) | Pengelola tugas harian dengan filter status. | Laravel, Tailwind CSS | |
-| [**simple-vote**](https://github.com/hudasamsul/simple-vote) | Aplikasi pemungutan suara sederhana. | Laravel | |
-| [**template_hotel**](https://github.com/hudasamsul/template_hotel) | Template situs untuk hotel dan resor. | HTML, CSS, JavaScript | [Buka](https://hudasamsul.github.io/template_hotel/) |
-| **portfolio** | Situs portofolio pribadi. | Next.js, TypeScript | [Buka](https://portfolio-two-cyan-ba2519pc8y.vercel.app) |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg">
+  <img src="assets/languages-light.svg" alt="Grafik bahasa pemrograman yang paling banyak dipakai di repositori publik." width="100%">
+</picture>
 
-### Yang saya pakai
-
-**Backend:** PHP, Laravel<br>
-**Frontend:** TypeScript, JavaScript, React, Next.js, Vue, Tailwind CSS
-
-[Lihat portofolio](https://portfolio-two-cyan-ba2519pc8y.vercel.app) atau [semua repositori](https://github.com/hudasamsul?tab=repositories).

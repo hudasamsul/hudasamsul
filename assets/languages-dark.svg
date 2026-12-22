@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320" role="img" aria-label="Bahasa: TypeScript 37,2%, Blade 21,2%, JavaScript 16,2%, PHP 15,8%, CSS 6,9%, HTML 2,7%.">
+<title>Bahasa: TypeScript 37,2%, Blade 21,2%, JavaScript 16,2%, PHP 15,8%, CSS 6,9%, HTML 2,7%.</title>
+<style>
+.bar{transform-box:fill-box;transform-origin:0 50%;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect x=".5" y=".5" width="799" height="319" rx="10" fill="#13211c" stroke="#2c4138"/>
+<g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><text x="32" y="46" font-size="22" font-weight="600" fill="#f1f7f4">Bahasa yang paling banyak dipakai</text>
+<text x="32" y="74" font-size="16" fill="#a9beb4">Berdasarkan ukuran kode di repositori publik</text><text x="32" y="117" font-size="17" fill="#f1f7f4">TypeScript</text>
+<path class="bar" style="animation-delay:0.2s" fill="#5cc79a" d="M150 104h516.0q4 0 4 4v8q0 4 -4 4h-516.0Z"/>
+<text x="682.0" y="117" font-size="16" fill="#a9beb4">37,2%</text><text x="32" y="151" font-size="17" fill="#f1f7f4">Blade</text>
+<path class="bar" style="animation-delay:0.3s" fill="#5cc79a" d="M150 138h291.5q4 0 4 4v8q0 4 -4 4h-291.5Z"/>
+<text x="457.5" y="151" font-size="16" fill="#a9beb4">21,2%</text><text x="32" y="185" font-size="17" fill="#f1f7f4">JavaScript</text>
+<path class="bar" style="animation-delay:0.4s" fill="#5cc79a" d="M150 172h221.7q4 0 4 4v8q0 4 -4 4h-221.7Z"/>
+<text x="387.7" y="185" font-size="16" fill="#a9beb4">16,2%</text><text x="32" y="219" font-size="17" fill="#f1f7f4">PHP</text>
+<path class="bar" style="animation-delay:0.5s" fill="#5cc79a" d="M150 206h216.5q4 0 4 4v8q0 4 -4 4h-216.5Z"/>
+<text x="382.5" y="219" font-size="16" fill="#a9beb4">15,8%</text><text x="32" y="253" font-size="17" fill="#f1f7f4">CSS</text>
+<path class="bar" style="animation-delay:0.6s" fill="#5cc79a" d="M150 240h92.7q4 0 4 4v8q0 4 -4 4h-92.7Z"/>
+<text x="258.7" y="253" font-size="16" fill="#a9beb4">6,9%</text><text x="32" y="287" font-size="17" fill="#f1f7f4">HTML</text>
+<path class="bar" style="animation-delay:0.7s" fill="#5cc79a" d="M150 274h34.1q4 0 4 4v8q0 4 -4 4h-34.1Z"/>
+<text x="200.1" y="287" font-size="16" fill="#a9beb4">2,7%</text></g>
+</svg>
